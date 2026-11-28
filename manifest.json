@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "qtm.quest-to-mastery",
+  "name": "QTM: Quest To Mastery",
+  "version": "1.2.0",
+  "author": "hertz",
+  "license": "MIT",
+  "description": "QTM: Quest To Mastery — WoW-style quest objective tracker for Omarchy. Floating per-character quest tracker (up to 5, objectives + tips links, fullscreen hide, 5 positions, translucent/opaque, follows focused monitor), multiple named characters/quest-logs, own level + XP (1.25x/level, no cap), optional Require-Level, Upcoming, cancel, quest journal, JSON import/export, journal history last-50, append-only completed, JSON report to ~/Downloads, state v3, theme-adaptive, local-only, no network.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "QTM: Quest To Mastery",
+    "description": "Quest To Mastery: multi-character, XP/leveling, floating tracker, journal, JSON, history + export",
+    "category": "Productivity",
+    "defaultSection": "centerEnd",
+    "allowMultiple": true
+  }
+}
