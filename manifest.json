@@ -16,7 +16,7 @@
     "displayName": "QTM: Quest To Mastery",
     "description": "Quest To Mastery: multi-character, XP/leveling, floating tracker, journal, JSON, history + export",
     "category": "Productivity",
-    "defaultSection": "centerEnd",
+    "defaultSection": "center",
     "allowMultiple": true
   }
 }
