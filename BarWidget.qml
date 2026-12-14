@@ -122,9 +122,17 @@ BarWidget {
             })
         }
     }
-    function save() { stateFile.setText(JSON.stringify(serializeState(), null, 2) + "\n") }
+    property string lastLoadedRaw: ""
+
+    function save() {
+        var raw = JSON.stringify(serializeState(), null, 2) + "\n"
+        root.lastLoadedRaw = raw   // don't treat our own write as an external change
+        stateFile.setText(raw)
+    }
 
     function loadState(raw) {
+        if (raw === root.lastLoadedRaw) return   // no change since last load
+        root.lastLoadedRaw = raw
         var s = null
         try { s = JSON.parse(raw) } catch (e) { s = null }
         var st = Logic.normalizeState(s || {})
@@ -290,6 +298,18 @@ BarWidget {
     FileView { id: stateFile; path: root.statePath; watchChanges: true; atomicWrites: true; printErrors: false; onLoaded: root.loadState(text()); onLoadFailed: root.loadState("") }
     FileView { id: importFile; watchChanges: false; printErrors: false; onLoaded: root.onImportFileLoaded(text()); onLoadFailed: root.onImportFileFailed() }
     FileView { id: exportFile; watchChanges: false; atomicWrites: true; printErrors: false }
+
+    // Cross-screen sync: each monitor runs its own widget instance, all sharing
+    // state.json. `watchChanges` (inotify on the file) misses atomic writes
+    // (rename replaces the inode), so poll as a reliable fallback to pick up
+    // changes written by the instance on the other screen.
+    Timer {
+        id: syncPoll
+        interval: 500
+        repeat: true
+        running: true
+        onTriggered: stateFile.reload()
+    }
 
     ShellIpc {
         target: root.moduleName
